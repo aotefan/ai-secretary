@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+build/
+.worktrees/
+.superpowers/
+.media-benchmark/
+.DS_Store

@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PROJECT_DIR"
+swift build -c release
+BINARY_DIR="$(swift build -c release --show-bin-path)"
+APP_DIR="$PROJECT_DIR/build/AI秘书.app"
+mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources" "$APP_DIR/Contents/Frameworks"
+cp "$BINARY_DIR/AISecretary" "$APP_DIR/Contents/MacOS/AISecretary"
+SQLCIPHER_FRAMEWORK="$PROJECT_DIR/.build/artifacts/sqlcipher.swift/SQLCipher/SQLCipher.xcframework/macos-arm64_x86_64/SQLCipher.framework"
+test -f "$SQLCIPHER_FRAMEWORK/SQLCipher"
+ditto "$SQLCIPHER_FRAMEWORK" "$APP_DIR/Contents/Frameworks/SQLCipher.framework"
+install_name_tool -add_rpath '@executable_path/../Frameworks' "$APP_DIR/Contents/MacOS/AISecretary"
+codesign --force --sign - "$APP_DIR/Contents/Frameworks/SQLCipher.framework"
+codesign --verify --strict "$APP_DIR/Contents/Frameworks/SQLCipher.framework"
+cp Resources/Info.plist "$APP_DIR/Contents/Info.plist"
+cp THIRD_PARTY_NOTICES.md "$APP_DIR/Contents/Resources/THIRD_PARTY_NOTICES.md"
+codesign --force --sign - "$APP_DIR"
+codesign --verify --strict "$APP_DIR"
+printf 'Built: %s\n' "$APP_DIR"

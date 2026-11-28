@@ -1,0 +1,24 @@
+{
+  "budget_bytes": 500000000,
+  "model_commit": "79dfd03ccc8b6ec5c4c3465086b37b88c4b05e66",
+  "assets": [
+    {
+      "name": "llama-b10976-bin-macos-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b10976/llama-b10976-bin-macos-arm64.tar.gz",
+      "bytes": 11149629,
+      "sha256": "a85c95ca6f5aa38c32f8ad470dba2b660e861f05a30d681b77e2bbe3bb2f5dab"
+    },
+    {
+      "name": "SmolVLM2-500M-Video-Instruct-Q3_K_M.gguf",
+      "url": "https://huggingface.co/second-state/SmolVLM2-500M-Video-Instruct-GGUF/resolve/79dfd03ccc8b6ec5c4c3465086b37b88c4b05e66/SmolVLM2-500M-Video-Instruct-Q3_K_M.gguf",
+      "bytes": 261435904,
+      "sha256": "3b5b0f544e445b8a841c50951f77c7a1e50f0afad5f8ab63faa8e18d9c30b5da"
+    },
+    {
+      "name": "SmolVLM2-500M-Video-Instruct-mmproj-f16.gguf",
+      "url": "https://huggingface.co/second-state/SmolVLM2-500M-Video-Instruct-GGUF/resolve/79dfd03ccc8b6ec5c4c3465086b37b88c4b05e66/SmolVLM2-500M-Video-Instruct-mmproj-f16.gguf",
+      "bytes": 199470464,
+      "sha256": "b9fb958ad12365ddb1a502e187bee9ccc74e9b10c020302a3253c758f87fdfef"
+    }
+  ]
+}
